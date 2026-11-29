@@ -1,0 +1,16 @@
+#!/bin/sh
+
+ty=$(dvdcpy type)
+
+case "$ty" in
+    BD) proto=bluray
+        export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
+        ;;
+    CDDA) proto=cdda ;;
+    DVD) proto=dvd ;;
+    *) notify-send "Unknown disc type"; exit 1 ;;
+esac
+
+notify-send "Opening: $proto"
+
+mpv --no-resume-playback --disc-menu "$proto"://

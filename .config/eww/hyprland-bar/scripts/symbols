@@ -5,6 +5,7 @@ declare -A class2symbol=(
     [nheko]=󰊌
     [org.kde.neochat]=󰊌
     [librewolf]=
+    [firefox]=
     [glide-glide]=
     [osu!]=󰎄!
     [thunderbird]=

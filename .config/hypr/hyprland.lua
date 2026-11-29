@@ -151,6 +151,7 @@ hl.animation {
     bezier = "default"
 }
 
+mbind("Alt+semicolon", run "lock")
 mbind("XF86AudioMute", partial(hl.exec_cmd, "eject -T"))
 
 hl.bind("Print", function()
