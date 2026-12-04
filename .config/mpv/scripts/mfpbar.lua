@@ -61,6 +61,7 @@ local opt = {
 	cachebar_height = 0.24,
 	cachebar_color = "1C6C89",
 	cachebar_uncached_color = "CC3A2A8F",
+	timeline_lhs = "time-pos",
 	-- TODO: allow selecting "duration" as well ?
 	timeline_rhs = "time-remaining",
 	hover_bar_color = "BDAE93",
@@ -350,7 +351,7 @@ local function pbar_draw()
 		-- L2: timeline
 		local timeline_vpad = 2
 		-- LHS: current playback position
-		local time = mp.get_property_osd("time-pos", "00:00:00")
+		local time = mp.get_property_osd(opt.timeline_lhs, "00:00:00")
 		draw_text(pad, dpy_h - (ypos + fs + timeline_vpad), fs, "{\\an7}" .. time, fopt)
 		-- RHS: time/playback remaining
 		local rem = "-" .. mp.get_property_osd(opt.timeline_rhs, "99:99:99")
@@ -725,3 +726,4 @@ local function init()
 end
 
 init()
+

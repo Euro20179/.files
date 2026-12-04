@@ -18,13 +18,13 @@ local workspaces = {
 }
 
 local workspace_order = {
-    ["DP-1"] = {
+    ["DP-3"] = {
         "1",
         "2",
         "3",
         "4",
     },
-    ["HDMI-A-1"] = {
+    ["DP-1"] = {
         "5",
         "6",
         "7",
@@ -87,14 +87,15 @@ local function mbind(key, exec, extra)
 end
 
 hl.monitor{
-    output = "DP-1",
-    mode = "1920x1080@165.003006",
+    output = "DP-3",
+    mode = "2560x1440@300",
     position = "0x0",
+    cm = 'auto',
 }
 
 hl.monitor{
     output = "DP-2",
-    disabled = true
+    disabled = true,
 }
 
 hl.config {
@@ -314,30 +315,30 @@ end
 
 wsr {
     workspace = "1",
-    monitor = "DP-1",
+    monitor = "DP-3",
     default_name = "1st",
     layout = "scrolling"
 }
 wsr {
     workspace = "2",
-    monitor = "DP-1",
+    monitor = "DP-3",
     default_name = "2nd"
 }
 wsr {
     workspace = "3",
-    monitor = "DP-1",
+    monitor = "DP-3",
     default_name = "3rd",
 }
 wsr {
     workspace = "4",
-    monitor = "DP-1",
+    monitor = "DP-3",
     default_name = "email",
     layout = "scrolling"
 }
 
 wsr {
     workspace = "5",
-    monitor = "HDMI-A-1",
+    monitor = "DP-1",
     default = true,
     layout = "scrolling",
     default_name = "chat"
@@ -345,13 +346,13 @@ wsr {
 
 wsr {
     workspace = "6",
-    monitor = "HDMI-A-1",
+    monitor = "DP-1",
     default_name = "O-2nd"
 }
 
 wsr {
     workspace = "7",
-    monitor = "HDMI-A-1",
+    monitor = "DP-1",
     default_name = "ootw"
 }
 
@@ -398,14 +399,6 @@ for _, name in pairs({
         float = true
     }
 end
-
-wr {
-    name = "no hdr2",
-    match = {
-        class = ".*"
-    },
-    no_auto_hdr = true
-}
 
 wr {
     name = "steam Big Picture",

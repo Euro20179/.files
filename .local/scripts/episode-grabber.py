@@ -75,11 +75,23 @@ for file in files:
 
     if fileSeason != curSeason: continue
 
-    match: tuple[str]
-    for match in [*epMatches]:
+    #slight optimization,
+    # we dont have to do the regex on the file if none of the matches
+    # are even in the file name
+    inFile = False
+    for match in realMatches:
         if "".join(match) in file:
-            if match in realMatches:
-                realMatches.remove(match)
+            inFile = True
+            break
+    if not inFile:
+        continue
+
+    fileMatches = epRegex.findall(file)
+
+    match: tuple[str]
+    for match in fileMatches:
+        if match in realMatches:
+            realMatches.remove(match)
     if len(realMatches) == 1:
         break
 

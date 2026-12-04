@@ -1,10 +1,18 @@
 #!/bin/sh
 
-ty=$(dvdcpy type)
+rom="${1}"
+[ -z "$rom" ] && rom=/dev/sr0
 
+ty=$(dvdcpy -d "$rom"  type)
+
+
+opts="--disc-menu"
 case "$ty" in
     BD) proto=bluray
         export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
+        if yad --button=Yes:1 --button="No:0" --text="Use disc menus?"; then
+            opts=""
+        fi
         ;;
     CDDA) proto=cdda ;;
     DVD) proto=dvd ;;
@@ -13,4 +21,4 @@ esac
 
 notify-send "Opening: $proto"
 
-mpv --no-resume-playback --disc-menu "$proto"://
+mpv --no-resume-playback --dvd-device="$rom" "$opts" "$proto"://
