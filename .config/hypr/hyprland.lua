@@ -414,7 +414,6 @@ wr {
         title = "Steam Big Picture Mode"
     },
     fullscreen = true,
-    workspace = "1"
 }
 
 hl.on("hyprland.start", function()
