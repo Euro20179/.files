@@ -209,14 +209,21 @@ main() {
 
         read -p $'(n)ext\n(s)top\nstop and (u)pdate\n(p)revious\n(r)esume\n' -r action
         case "$action" in
-        n*) pos=$((pos + 1)) ;;
+        n*)
+            seasoncount=$(ls -1 "$base_location" | grep '\([Ss]eason\|[Ss][[:digit:]]\)' | wc -l)
+            if [ -n "$season" ] && [ "$seasoncount" -gt 1 ]; then
+                updatepos "$id" "$pos,%20S${season}/${seasoncount}"
+            else
+                updatepos "$id" "$pos"
+            fi
+            pos=$((pos + 1)) ;;
         p*) pos=$((pos - 1)) ;;
         s* | e* | q*) exit 0 ;;
         u*)
 
-            seasoncount=$(ls -1 | grep '\([Ss]eason\|[Ss][[:digit:]]\)' | wc -l)
+            seasoncount=$(ls -1 "$base_location" | grep '\([Ss]eason\|[Ss][[:digit:]]\)' | wc -l)
             if [ -n "$season" ] && [ "$seasoncount" -gt 1 ]; then
-                updatepos "$id" "$pos,%20S${season}"
+                updatepos "$id" "$pos,%20S${season}/${seasoncount}"
             else
                 updatepos "$id" "$pos"
             fi

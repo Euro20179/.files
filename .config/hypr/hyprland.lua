@@ -366,6 +366,14 @@ wr {
 }
 
 wr {
+    name = "fucking touhou",
+    match = {
+        class = "th06e.exe"
+    },
+    float = true
+}
+
+wr {
     name = "email",
     match = {
         class = "org.mozilla.Thunderbird"

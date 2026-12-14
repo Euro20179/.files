@@ -13,7 +13,7 @@ for arg in "$@"; do
 done
 
 ffmpeg $args \
-    -device /dev/dri/card1 -crtc_id "$(modetest -p | sed -n '/^[[:digit:]]/p' | sed -n 2p | awk '{print $1}')" \
+    -device /dev/dri/card1 -crtc_id "$(modetest -p | sed -n '/^[[:digit:]]/p' | grep 2560x1440 | awk '{print $1}')" \
     -f kmsgrab -i - \
     -vf 'hwmap=derive_device=vaapi,hwdownload,format=bgr0' \
     $postargs \
