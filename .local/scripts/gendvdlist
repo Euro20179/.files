@@ -1,0 +1,18 @@
+#!/bin/sh
+curl https://aioapi.seceurity.place/api/v1/entry'?v=3&uid=1' -G --data-urlencode 'q=@f:dvd ? @f:bluray ? @f:4kbluray' -X QUERY  |
+    jq -r '
+        "\(.En_Title) (\(.Format)) (\(
+                if .Tags != null and ([
+                    .Tags[] | select(. | startswith("distributor:") or . == "steelbook")
+                ] | length) > 0 then
+                    ([.Tags[] | select(. | startswith("distributor:") or . == "steelbook")] | join(", "))
+                else
+                    ""
+                end))"' |
+    sed \
+        -e 's/(3)/(bluray)/' \
+        -e 's/(2)/(dvd)/' \
+        -e 's/(4)/(4k bluray)/' \
+        -e 's/()//' \
+        -e 's/(distributor:/(distributor: /' | sort | uniq 
+
