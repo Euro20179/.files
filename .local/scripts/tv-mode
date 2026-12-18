@@ -32,26 +32,17 @@ set.hyprland() {
         wlr-randr --output DP-3 --on --preferred
         wlr-randr --output DP-1 --on
         wlr-randr --output DP-2 --off
-        for i in {1..4}; do
-            hyprctl keyword workspace "${i},monitor:DP-3"
-        done
-        for i in {5..9}; do
-            hyprctl keyword workspace "${i},monitor:DP-1,layoutopt:orientation:bottom"
-        done
         rm "$state_file"
         killall steam
         restart-waybar
     else
         notify-send -c tv-mode "TV MODE" "ON"
 
-        gamescope -w 1920 -h 1080 -e steam & disown
-        while ! pgrep steam; do
-            sleep 1
-        done
-
         wlr-randr --output DP-2 --on --preferred
         wlr-randr --output DP-3 --off
         wlr-randr --output DP-1 --off
+
+        gamescope -w 1920 -h 1080 -e steam & disown
 
         pactl set-default-sink 'alsa_output.pci-0000_2d_00.1.hdmi-stereo-extra4'
 

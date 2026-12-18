@@ -55,7 +55,7 @@ episodes () {
 
     jellyfinItems=$epItems
 
-    id=$(echo "$epItems" | jq -r '.Items|.[]|"\(.Name)\t\(.Id)"' | column -t -s $'\t'|
+    id=$(echo "$epItems" | jq -r '.Items|.[]|"Ep  \(.IndexNumber): \(.Name)\t\(.Id)"' | column -t -s $'\t'|
             fzf --preview "$0 -W {}" --expect "ctrl-h" | awk '{printf $NF}')
 
     case "$id" in

@@ -126,6 +126,9 @@ alias te=trash-empty
 alias cte="trash-empty --trash-dir=$CLOUD/.Trash-1000"
 alias o=linkhandler
 
+alias 1hist="onehistory -d '$XDG_DATA_HOME/onehistory/onehistory.db'"
+alias ffhist="onehistory -d '$XDG_DATA_HOME/onehistory/onehistory.db' backup -d -f '$XDG_CONFIG_HOME/mozilla/firefox/92jv13bk.default-release/places.sqlite'"
+
 alias viewing='aio s3 @viewing printf "{info.En_Title}'$'\t''{info.Location}" | column -t -s "'$'\t''"'
 
 

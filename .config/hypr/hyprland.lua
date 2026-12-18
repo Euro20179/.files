@@ -90,7 +90,7 @@ hl.monitor{
     output = "DP-3",
     mode = "2560x1440@300",
     position = "0x0",
-    cm = 'auto',
+    -- cm = 'auto',
 }
 
 hl.monitor{
@@ -408,13 +408,13 @@ for _, name in pairs({
     }
 end
 
-wr {
-    name = "steam Big Picture",
-    match = {
-        title = "Steam Big Picture Mode"
-    },
-    fullscreen = true,
-}
+-- wr {
+--     name = "steam Big Picture",
+--     match = {
+--         title = "Steam Big Picture Mode"
+--     },
+--     fullscreen = true,
+-- }
 
 hl.on("hyprland.start", function()
     exec "hyprctl setcursor 'ArcStarry-cursors' 24"
