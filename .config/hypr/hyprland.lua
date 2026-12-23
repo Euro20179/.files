@@ -90,7 +90,7 @@ hl.monitor{
     output = "DP-3",
     mode = "2560x1440@300",
     position = "0x0",
-    -- cm = 'auto',
+    cm = 'auto',
 }
 
 hl.monitor{

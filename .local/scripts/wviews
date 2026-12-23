@@ -1,0 +1,6 @@
+#!/bin/sh
+
+dbcount=$(ssh user@cloud sudo sqlite3 /srv/DB/web.db "'select COUNT(*) from views'")
+
+#1002 is the old count from before i used a db
+echo "$((dbcount + 1002))"
